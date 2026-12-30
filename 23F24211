@@ -1,21 +1,72 @@
+
 print("STUDENT ATTENDANCE MANAGEMENT SYSTEM")
 print("------------------------------------")
 
 students = []
 
-number_of_students = int(input("Enter number of students: "))
+# Get number of students with input validation
+while True:
+    try:
+        number_of_students = int(input("Enter number of students: "))
+        if number_of_students > 0:
+            break
+        else:
+            print("Please enter a number greater than zero.")
+    except ValueError:
+        print("Invalid input! Please enter a valid number.")
 
 for i in range(number_of_students):
-    student_name = input("Enter student name: ")
-    student_id = input("Enter student ID: ")
+    print("\nStudent", i + 1)
 
-    total_days = int(input("Enter total recorded days: "))
-    present_days = int(input("Enter present days: "))
+    # Check student name
+    while True:
+        student_name = input("Enter student name: ")
+        if student_name.strip() != "":
+            break
+        else:
+            print("Student name cannot be empty.")
 
+    # Check for repeated student IDs
+    while True:
+        student_id = input("Enter student ID: ")
+
+        if student_id.strip() == "":
+            print("Student ID cannot be empty.")
+        elif any(student["id"] == student_id for student in students):
+            print("This student ID already exists. Enter another ID.")
+        else:
+            break
+
+    # Get total recorded days
+    while True:
+        try:
+            total_days = int(input("Enter total recorded days: "))
+            if total_days >= 0:
+                break
+            else:
+                print("Total days cannot be negative.")
+        except ValueError:
+            print("Invalid input! Please enter a valid number.")
+
+    # Get present days and validate the range
+    while True:
+        try:
+            present_days = int(input("Enter present days: "))
+
+            if 0 <= present_days <= total_days:
+                break
+            else:
+                print("Present days must be between 0 and total days.")
+        except ValueError:
+            print("Invalid input! Please enter a valid number.")
+
+    # Calculate attendance percentage
     if total_days > 0:
         attendance_percentage = (present_days / total_days) * 100
     else:
         attendance_percentage = 0
+
+    attendance_percentage = round(attendance_percentage, 1)
 
     students.append({
         "name": student_name,
@@ -23,6 +74,7 @@ for i in range(number_of_students):
         "percentage": attendance_percentage
     })
 
+# Display attendance records
 print("\nAttendance Records")
 print("------------------")
 
@@ -30,3 +82,4 @@ for student in students:
     print("Name:", student["name"])
     print("ID:", student["id"])
     print("Attendance Percentage:", student["percentage"], "%")
+
