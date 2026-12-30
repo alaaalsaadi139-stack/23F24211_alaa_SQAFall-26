@@ -4,7 +4,6 @@ print("------------------------------------")
 
 students = []
 
-# Get number of students with input validation
 while True:
     try:
         number_of_students = int(input("Enter number of students: "))
@@ -18,7 +17,6 @@ while True:
 for i in range(number_of_students):
     print("\nStudent", i + 1)
 
-    # Check student name
     while True:
         student_name = input("Enter student name: ")
         if student_name.strip() != "":
@@ -26,7 +24,6 @@ for i in range(number_of_students):
         else:
             print("Student name cannot be empty.")
 
-    # Check for repeated student IDs
     while True:
         student_id = input("Enter student ID: ")
 
@@ -37,7 +34,7 @@ for i in range(number_of_students):
         else:
             break
 
-    # Get total recorded days
+   
     while True:
         try:
             total_days = int(input("Enter total recorded days: "))
@@ -48,7 +45,6 @@ for i in range(number_of_students):
         except ValueError:
             print("Invalid input! Please enter a valid number.")
 
-    # Get present days and validate the range
     while True:
         try:
             present_days = int(input("Enter present days: "))
@@ -60,7 +56,7 @@ for i in range(number_of_students):
         except ValueError:
             print("Invalid input! Please enter a valid number.")
 
-    # Calculate attendance percentage
+
     if total_days > 0:
         attendance_percentage = (present_days / total_days) * 100
     else:
@@ -74,7 +70,6 @@ for i in range(number_of_students):
         "percentage": attendance_percentage
     })
 
-# Display attendance records
 print("\nAttendance Records")
 print("------------------")
 
